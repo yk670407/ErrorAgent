@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ErrorAgent · 数学学习工作台</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script defer src="/ui.js"></script></head>
+<body><header><div class="wrap row"><strong class="logo"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#453dda"/><path d="M10 11h16M10 18h10M10 25h16" stroke="white" stroke-linecap="round" stroke-width="3.4"/><circle cx="26" cy="18" r="2.5" fill="#a0fbd6"/></svg>ErrorAgent</strong>
+<nav></nav><button id="profile" data-do="profile"></button></div></header>
+<main class="wrap"><section class="banner">
+<div><small>MATH　 /　 LEARNING STUDIO</small><h1 id="title">数学错题订正</h1><div id="intro"></div></div>
+<svg class="art" viewBox="0 0 380 170" aria-hidden="true">
+<defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#a3a4ec"/></pattern></defs>
+<rect width="320" height="145" y="12" x="45" fill="url(#dots)"/>
+<g stroke="#302990" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 123l155 29 122-40-141-33z" fill="#ccc9ff" stroke="none"/>
+<g transform="rotate(-9 180 80)"><rect x="119" y="22" width="122" height="122" rx="11" fill="#685eed"/><rect x="110" y="15" width="122" height="121" rx="11" fill="white"/>
+<path d="M129 35h39m-39 9h24m-24 69h83m-76 6V58" fill="none"/>
+<path d="M140 65q24 88 68-10" stroke-width="4" stroke="#524bea" fill="none"/>
+<circle cx="192" cy="86" r="5" fill="#ffb457"/></g>
+<path d="M69 127l41-54 38 54z" fill="#ffca65"/><path d="M92 116l17-23 16 23z" fill="#fff5d3"/>
+<g transform="rotate(30 256 75)"><rect x="246" y="9" width="22" height="108" rx="7" fill="#ff856f"/><path d="M246 24h22v88h-22z" fill="#77e0c4"/><path d="M246 26h22v9h-22zM246 112l11 24 11-24z" fill="#fff9dd"/><path d="M257 36v76m-4 16h8l-4 8z"/></g>
+<path d="M298 57q2 16 17 17-15 2-17 18-2-16-17-18 15-1 17-17zM73 24q2 11 12 13-10 2-12 13-2-11-12-13 10-2 12-13z" fill="#ffd55f"/>
+<path d="M320 114h16m-8-8v16M46 83h12m-6-6v12" fill="none"/></g></svg>
+</section><div id="app" aria-live="polite">读取中…</div>
+<footer><span id="mode"></span>　·　数据保存在本机　·　请勿输入个人身份信息</footer></main>
+<div role="alert" id="alert"></div><dialog><form id="switch"><h2>切换学习档案</h2><p>使用匿名代号创建或读取本机记录。代号不提供登录保护。</p><input name="code" required pattern="[a-zA-Z0-9_\-]{1,20}" placeholder="如 S01" aria-label="学习代号"><div class="row"><button type="button" data-do="close">取消</button><button class="primary">进入档案</button></div></form></dialog>
+</body></html>

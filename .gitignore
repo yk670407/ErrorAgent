@@ -1,0 +1,11 @@
+__pycache__/
+*.db*
+.env*
+*.json
+*.csv
+*.log
+.venv/
+*.zip
+*.pyc
+
+node_modules/
