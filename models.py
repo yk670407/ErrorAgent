@@ -3,6 +3,8 @@ import json
 import os
 import time
 import urllib.request
+import urllib.error
+import re
 from concurrent.futures import ThreadPoolExecutor
 from core import SKILLS, aggregate, normalize, equal
 
@@ -19,7 +21,12 @@ EXAMPLES = [
 ]
 
 
+SESSION = None
+
+
 def configs():
+    if SESSION is not None:
+        return SESSION
     out=[]
     for i in range(1,4):
         def env(k):
@@ -44,15 +51,19 @@ def query(config,data):
         body=dict(model=config["name"],messages=[dict(role="system",content=prompt),
              dict(role="user",content=json.dumps(data,ensure_ascii=False))])
         headers={"Content-Type":"application/json"}
-        if config["key"]:
-            headers["Authorization"]="Bearer "+config["key"]
         req=urllib.request.Request(config["url"],json.dumps(body).encode(),headers)
-        with urllib.request.urlopen(req,timeout=25) as response:
+        if config["key"]:
+            req.add_unredirected_header("Authorization","Bearer "+config["key"])
+        with urllib.request.urlopen(req,timeout=config.get("timeout",25)) as response:
             raw=json.loads(response.read(512000))
         result["status"]="返回格式不符"
         tokens=(raw.get("usage") or {}).get("total_tokens")
         result["tokens"]=tokens if type(tokens)==int else None
-        obj=json.loads(raw["choices"][0]["message"]["content"])
+        content=raw["choices"][0]["message"]["content"].strip()
+        content=re.sub(r"^```(?:json)?\s*|\s*```$","",content,flags=re.I)
+        obj=json.loads(content)
+        if type(obj.get("key")) in (int,float):
+            obj["key"]=str(obj["key"])
         if not all(isinstance(obj[k],str) and len(obj[k])<=2000 for k in ("key","solution","issue")):
             return result
         if not obj["solution"].strip():
@@ -66,6 +77,11 @@ def query(config,data):
                 return result
             p=normalize(obj["p"])
         result.update(status="有效",key=obj["key"],issue=obj["issue"],solution=obj["solution"],p=p)
+    except urllib.error.HTTPError as e:
+        result["status"]={400:"参数或模型 ID 有误",401:"密钥无效",402:"余额不足",
+                          403:"没有访问权限",404:"模型或接口不存在",429:"请求限流"}.get(e.code,f"HTTP {e.code}")
+    except (TimeoutError,urllib.error.URLError):
+        result["status"]="网络出错或超时"
     except Exception:
         pass  # never persist credentials, URLs or response bodies on errors
     finally:

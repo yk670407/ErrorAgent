@@ -109,7 +109,7 @@ class SystemTests(unittest.TestCase):
         with patch("urllib.request.urlopen",fake):
             self.post("analyze",**EXAMPLES[0])
         self.assertEqual(self.s["draft"]["p"][:2],[.25,.75])
-        self.assertEqual(self.s["draft"]["calls"][2]["status"],"调用失败")
+        self.assertEqual(self.s["draft"]["calls"][2]["status"],"网络出错或超时")
 
     def test_no_reference(self):
         with self.assertRaises(ValueError):
